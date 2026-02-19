@@ -1,0 +1,158 @@
+<div class="add-book-container">
+  <div class="form-wrapper">
+    <header class="form-header">
+      <h1>{{ isEditMode ? 'Edit Book' : 'Add New Book' }}</h1>
+      <p>
+        {{
+          isEditMode
+            ? 'Update the book details'
+            : 'Fill in the details to add a new book to your collection'
+        }}
+      </p>
+    </header>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading book details...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="error && !loading" class="alert alert-error">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="8" x2="12" y2="12" />
+        <line x1="12" y1="16" x2="12.01" y2="16" />
+      </svg>
+      <span>{{ error }}</span>
+    </div>
+
+    <!-- Success Message -->
+    <div *ngIf="successMessage" class="alert alert-success">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+      <span>{{ successMessage }}</span>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="bookForm" (ngSubmit)="onSubmit()" *ngIf="!loading" class="book-form">
+      <!-- Title Field -->
+      <div class="form-group">
+        <label for="title" class="form-label">
+          <span>Book Title</span>
+          <span class="required">*</span>
+        </label>
+        <input
+          type="text"
+          id="title"
+          formControlName="title"
+          class="form-input"
+          [class.input-error]="titleControl?.invalid && titleControl?.touched"
+          placeholder="Enter book title"
+        />
+        <div *ngIf="titleControl?.invalid && titleControl?.touched" class="error-message">
+          <span *ngIf="titleControl?.errors?.['required']">Title is required</span>
+          <span *ngIf="titleControl?.errors?.['minlength']"
+            >Title must have at least 1 character</span
+          >
+          <span *ngIf="titleControl?.errors?.['maxlength']"
+            >Title cannot exceed 255 characters</span
+          >
+        </div>
+      </div>
+
+      <!-- Author Field -->
+      <div class="form-group">
+        <label for="author" class="form-label">
+          <span>Author</span>
+          <span class="required">*</span>
+        </label>
+        <input
+          type="text"
+          id="author"
+          formControlName="author"
+          class="form-input"
+          [class.input-error]="authorControl?.invalid && authorControl?.touched"
+          placeholder="Enter author name"
+        />
+        <div *ngIf="authorControl?.invalid && authorControl?.touched" class="error-message">
+          <span *ngIf="authorControl?.errors?.['required']">Author is required</span>
+          <span *ngIf="authorControl?.errors?.['minlength']"
+            >Author must have at least 1 character</span
+          >
+          <span *ngIf="authorControl?.errors?.['maxlength']"
+            >Author cannot exceed 255 characters</span
+          >
+        </div>
+      </div>
+
+        <!--   Isbn Field -->
+      <div class="form-group">
+        <label for="isbn" class="form-label">
+          <span>ISBN</span>
+          <span class="required">*</span>
+        </label>
+        <input
+          type="text"
+          id="isbn"
+          formControlName="isbn"
+          class="form-input"
+          [class.input-error]="isbnControl?.invalid && isbnControl?.touched"
+          placeholder="Enter ISBN number"
+        />
+        <div *ngIf="isbnControl?.invalid && isbnControl?.touched" class="error-message">
+          <span *ngIf="isbnControl?.errors?.['required']">ISBN is required</span>
+          <span *ngIf="isbnControl?.errors?.['minlength']"
+            >ISBN must have at least 1 character</span
+          >
+          <span *ngIf="isbnControl?.errors?.['maxlength']"
+            >ISBN cannot exceed 255 characters</span
+          >
+        </div>
+      </div>
+
+      
+
+      
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="bookForm.invalid || submitting">
+          <svg
+            *ngIf="!submitting"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="12 5 19 12 12 19" />
+            <polyline points="5 12 12 19 12 5" />
+          </svg>
+          <span class="spinner-small" *ngIf="submitting"></span>
+          {{
+            submitting
+              ? isEditMode
+                ? 'Updating...'
+                : 'Adding...'
+              : isEditMode
+                ? 'Update Book'
+                : 'Add Book'
+          }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="onCancel()"
+          [disabled]="submitting"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
